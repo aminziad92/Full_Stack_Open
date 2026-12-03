@@ -7,6 +7,35 @@ const Blog = require('../models/blog')
 const helper = require('./test_helper')
 const api = supertest(app)
 
+test('a blog\'s likes can be updated', async () => {
+  const blogsAtStart = await helper.blogsInDb()
+  const blogToUpdate = blogsAtStart[0]
+
+  const response = await api
+    .put(`/api/blogs/${blogToUpdate.id}`)
+    .send({ likes: 99 })
+    .expect(200)
+
+  assert.strictEqual(response.body.likes, 99)
+
+  const blogsAtEnd = await helper.blogsInDb()
+  const updated = blogsAtEnd.find((b) => b.id === blogToUpdate.id)
+  assert.strictEqual(updated.likes, 99)
+})
+
+test('a blog can be deleted', async () => {
+  const blogsAtStart = await helper.blogsInDb()
+  const blogToDelete = blogsAtStart[0]
+
+  await api.delete(`/api/blogs/${blogToDelete.id}`).expect(204)
+
+  const blogsAtEnd = await helper.blogsInDb()
+  assert.strictEqual(blogsAtEnd.length, helper.initialBlogs.length - 1)
+
+  const ids = blogsAtEnd.map((b) => b.id)
+  assert.ok(!ids.includes(blogToDelete.id))
+})
+
 test('blog without title is not added', async () => {
   const newBlog = {
     author: 'Test Author',
