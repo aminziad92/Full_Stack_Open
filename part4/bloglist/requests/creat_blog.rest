@@ -1,5 +1,6 @@
 POST http://localhost:3003/api/blogs
 Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InJvb3QiLCJpZCI6IjZiMTFiZmVhYTE2OTEyMGEzZjBjZmNiMiIsImlhdCI6MTc5NjMyNzIwMCwiZXhwIjoxNzk2MzMwODAwfQ.3RTZBGNY2zzknbx2Mroutql1eqiQ_QMtiewqiQVmefs
 
 {
   "title": "First test blog",
