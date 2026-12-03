@@ -1,0 +1,5 @@
+DELETE http://localhost:3003/api/blogs/6b11c7581164b124ade349e6
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6InJvb3QiLCJpZCI6IjZiMTFiZmVhYTE2OTEyMGEzZjBjZmNiMiIsImlhdCI6MTc5NjMyNzcxMiwiZXhwIjoxNzk2MzMxMzEyfQ.wZiBPItDtZ82lOjm8ZomMmdnti7tq7BSm_POIs4ttSo
+
+###
+DELETE http://localhost:3003/api/blogs/6b11c7581164b124ade349e6
